@@ -1,0 +1,82 @@
+@import url('variables.css');
+
+body{
+  font-family: 'Segoe UI', system-ui, sans-serif;  
+}
+
+.error-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    /*background-color: var(--bg-color);*/
+}
+
+.error-message {
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    text-align: center;
+    max-width: 450px;
+    width: 100%;
+    border: 1px solid var(--border-color);
+}
+
+.error-message i {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.error-message i.fa-exclamation-triangle {
+    color: var(--error-color);
+}
+
+.error-message i.fa-user-times {
+    color: var(--primary-color);
+}
+
+.error-message h2 {
+    color: var(--text-color);
+    margin: 0 0 15px 0;
+    font-size: 1.8rem;
+}
+
+.error-message p {
+    color: var(--gray-color);
+    margin-bottom: 25px;
+    font-size: 1.1rem;
+}
+
+.error-link {
+    display: inline-block;
+    padding: 12px 25px;
+    background-color: var(--primary-color);
+    color: white;
+    text-decoration: none;
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+    font-weight: 500;
+    font-size: 1rem;
+}
+
+.error-link:hover {
+    background-color: var(--dark-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 480px) {
+    .error-message {
+        padding: 30px 20px;
+    }
+    
+    .error-message h2 {
+        font-size: 1.5rem;
+    }
+    
+    .error-link {
+        padding: 10px 20px;
+    }
+}

@@ -1,0 +1,648 @@
+@import url('variables.css');
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.5;
+    padding: 20px 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.foro-container {
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    box-shadow: var(--box-shadow);
+}
+
+.foro-titulo {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.tema-container, .respuestas-container, .nueva-respuesta {
+    margin-bottom: 30px;
+    padding: 20px;
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+.tema-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.foto-perfil {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2.5px solid var(--primary-color);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+}
+.respuesta-foto {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2.5px solid var(--primary-color);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+}
+
+.tema-info h2 {
+    font-size: 1.3rem;
+    margin: 0;
+    color: var(--primary-color);
+}
+
+.tema-meta {
+    font-size: 0.9rem;
+    color: var(--texto);
+}
+
+.tema-meta span {
+    margin-right: 10px;
+}
+
+.tema-contenido {
+    margin-left: 50px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.archivos-adjuntos {
+    margin-top: 15px;
+    font-size: 0.85rem;
+    color: var(--text-color);
+}
+
+.archivos-adjuntos ul {
+    list-style: none;
+    padding: 0;
+    margin: 5px 0 0 0;
+}
+
+.archivos-adjuntos li {
+    margin: 5px 0;
+    color: var(--gray-color);
+}
+
+.tema-acciones {
+    margin-left: 50px;
+    margin-top: 15px;
+}
+
+.acciones-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.autor-acciones {
+    display: flex;
+    gap: 8px;
+}
+
+.likes-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+}
+
+.likes-count {
+    color: var(--text-color);
+}
+
+.btn-editar-tema, .btn-eliminar-tema,
+.btn-editar, .btn-eliminar-respuesta,
+.btn-responder, .btn-publicar,
+#botonLike, #botonCompartir, #verLikesBtn, .botonLikeRespuesta {
+    background-color: var(--light-color);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 5px 10px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--text-color);
+}
+
+.btn-editar-tema, .btn-eliminar-tema {
+    font-size: 0.6rem;
+}
+
+.btn-volver {
+    padding-bottom: 20px;
+}
+
+.btn-editar-tema, .btn-editar {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-eliminar-tema, .btn-eliminar-respuesta {
+    color: var(--error-color);
+    border-color: var(--error-color);
+}
+
+.btn-editar-tema:hover, .btn-editar:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-eliminar-tema:hover, .btn-eliminar-respuesta:hover {
+    background-color: var(--error-color);
+    color: white;
+}
+
+#botonLike, .botonLikeRespuesta {
+  background: none;
+  border: none;
+  color: inherit;
+  transition: none;
+  box-shadow: none;
+  outline: none;
+}
+#botonLike:hover, .botonLikeRespuesta:hover {
+  background: none !important;
+  color: inherit !important;
+}
+#botonLike i, .botonLikeRespuesta i {
+  color: #fff;
+  font-size: 1.2em;
+  transition: color 0.2s;
+  text-shadow: 0 0 2px #000, 0 0 2px #000, 0 0 1px #000;
+}
+#botonLike.liked i, .botonLikeRespuesta.liked i {
+  color: #e74c3c;
+}
+#botonLike:hover i, .botonLikeRespuesta:hover i {
+  color: #e74c3c;
+}
+
+#botonCompartir {
+    font-size: 0,7rem;
+    color: var(--texto);
+}
+
+#verLikesBtn {
+  background: none;
+  border: none;
+  color: rgb(167, 167, 167);
+  font-size: 1rem;
+  padding: 0.2em 0.5em;
+  cursor: pointer;
+  outline: none;
+  transition: none;
+  box-shadow: none;
+}
+#verLikesBtn:hover, #verLikesBtn:focus {
+  color: var(--gray-color, #888);
+  background: none;
+  box-shadow: none;
+}
+#verLikesBtn i.fa-eye {
+  text-shadow: none;
+  font-size: 1rem;
+}
+
+
+#botonCompartir:hover, 
+.btn-responder:hover, .btn-publicar:hover {
+    background-color: var(--border-color);
+}
+
+.btn-guardar, .btn-cancelar, 
+.btn-cancelar-respuesta {
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-guardar {
+    background-color: var(--success-color);
+    color: white;
+    border: none;
+}
+
+.btn-guardar:hover {
+    opacity: 0.9;
+}
+
+.btn-cancelar, .btn-cancelar-respuesta {
+    background-color: var(--light-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+}
+
+.btn-cancelar:hover, .btn-cancelar-respuesta:hover {
+  background-color: #f8d7da !important; 
+  color: #c0392b !important;
+  border-color: #c0392b !important;
+}
+
+.form-acciones {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.btn-volver {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--primary-color);
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.liked {
+    color: var(--gray-color);
+    font-size: 0.85rem;
+}
+
+.login-link {
+    color: var(--primary-color);
+    font-size: 0.85rem;
+}
+
+.respuestas-container h3, .nueva-respuesta h3 {
+    font-size: 1.2rem;
+    margin: 0 0 15px 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--primary-color);
+}
+
+.respuesta {
+    margin-bottom: 15px;
+    padding: 15px;
+    background-color: var(--bg-color);
+    border-radius: 6px;
+}
+
+.respuesta-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.respuesta-foto {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.respuesta-info {
+    font-size: 0.85rem;
+}
+
+.respuesta-autor {
+    font-weight: 500;
+    color: var(--texto);
+}
+
+.respuesta-fecha {
+    color: var(--gray-color);
+    margin-left: 8px;
+}
+
+.respuesta-contenido {
+    margin-left: 42px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.respuesta-acciones {
+    margin-left: 42px;
+    margin-top: 10px;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.likes-respuesta {
+    color: var(--gray-color);
+    margin-right: 10px;
+}
+
+.form-respuesta {
+    margin-top: 10px;
+}
+
+.form-respuesta-container textarea {
+    width: 95%;
+    margin-right: 0;
+    margin-left: 42px; 
+    box-sizing: border-box;
+}
+
+textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    min-height: 80px;
+    resize: vertical;
+    margin-bottom: 10px;
+    background: var(--card-bg);
+    color: var(--text-color);
+}
+
+.btn-publicar, .btn-responder {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.btn-publicar:hover, .btn-responder:hover {
+    background-color: var(--secondary-color)!important;
+    color: #fff !important;
+    box-shadow: 0 2px 8px rgba(26,188,156,0.08);
+}
+
+.login-message {
+    font-size: 0.9rem;
+    color: var(--gray-color);
+}
+
+.login-message a {
+    color: var(--primary-color);
+}
+
+.btn-volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 20px;
+    padding: 8px 15px;
+    background-color: var(--primary-color);
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+.btn-volver:hover {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+#likesModal {
+    color: var(--texto);
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: var(--card-bg);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    width: 90%;
+    max-width: 400px;
+    box-shadow: var(--box-shadow);
+}
+
+.modal-content .close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--gray-color);
+}
+
+.modal-content .close:hover {
+    color: var(--dark-color);
+}
+
+.modal-content h4 {
+    margin-top: 0;
+    color: var(--texto);
+    font-size: 1.1rem;
+}
+
+#likesList {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0 0;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+#likesList li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--primary-color);
+    font-size: 0.9rem;
+    color: var(--texto);
+}
+
+#likesList li:last-child {
+    border-bottom: none;
+}
+
+#formEditarTema form, 
+#formEditarRespuesta form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#formEditarTema textarea, 
+#formEditarRespuesta textarea {
+    width: 100%;
+    min-height: 100px;
+}
+
+.tema-contenido a, .respuesta-con{
+    color: var(--primary-color);
+    text-decoration: underline;
+    word-break: break-all;
+}
+.tema-contenido a:hover, .respuesta-contenido a:hover {
+    color: var(--secondary-color);
+    text-decoration: none;
+}
+
+@media (max-width: 600px) {
+    .tema-contenido, .tema-acciones, .respuesta-contenido, .respuesta-acciones {
+        margin-left: 0;
+    }
+
+    .respuesta {
+        padding: 10px;
+    }
+
+    body {
+        padding: 15px;
+    }
+
+    .acciones-container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .autor-acciones {
+        margin-top: 10px;
+    }
+}
+
+.theme-toggle-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: black 1px;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    transition: var(--transition);
+    margin-left: 15px;
+}
+
+.theme-toggle-btn:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-2px);   
+}
+
+.botonLikeRespuesta, .btn-responder, .btn-editar, .btn-eliminar-respuesta {
+    background: none;
+    border: none;
+    color: var(--texto);
+    font-size: 0,7rem;
+    cursor: pointer;
+    margin-right: 8px;
+    padding: 6px 10px;
+    border-radius: 5px;
+    transition: background 0.2s, color 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+.botonLikeRespuesta:hover, .btn-responder:hover, .btn-editar:hover, .btn-eliminar-respuesta:hover {
+    background: #f0f0f0;
+    color: #e74c3c;
+}
+.botonLikeRespuesta i, #botonLike i {
+    color: white;
+    font-size: 1.2em;
+    transition: color 0.2s;
+    text-shadow: 0 0 2px #000, 0 0 2px #000, 0 0 1px #000;
+}
+.botonLikeRespuesta.liked i, #botonLike.liked i {
+    color: #e74c3c;
+    text-shadow: 0 0 2px #000, 0 0 2px #000, 0 0 1px #000;
+}
+.botonLikeRespuesta:hover i, #botonLike:hover i {
+    color: #e74c3c;
+    text-shadow: 0 0 2px #000, 0 0 2px #000, 0 0 1px #000;
+}
+.btn-editar i {
+    color: #2980b9;
+}
+.btn-eliminar-respuesta i {
+    color: #c0392b;
+}
+.btn-responder i {
+    color: #27ae60;
+}
+
+.btn-editar-tema, .btn-eliminar-tema, #botonLike, #botonCompartir {
+    background: none;
+    border: none;
+    color: #555;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-right: 8px;
+    padding: 6px 10px;
+    border-radius: 5px;
+    transition: background 0.2s, color 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+.btn-editar-tema i {
+    color: #2980b9;
+}
+.btn-eliminar-tema i {
+    color: #c0392b;
+}
+#botonLike i {
+    color: #fff;
+    font-size: 1rem;
+    transition: color 0.2s;
+}
+#botonLike.liked i, .botonLikeRespuesta.liked i {
+    color: #e74c3c;
+}
+#botonLike:hover i, .botonLikeRespuesta:hover i {
+    color: #e74c3c;
+}
+#botonCompartir i {
+    color: #27ae60;
+}
+.btn-editar-tema:hover, .btn-eliminar-tema:hover, #botonCompartir:hover {
+    background: var(--bg-color);
+    color: #222;
+}
+
+.autor-acciones .btn-editar-tema,
+.autor-acciones .btn-eliminar-tema,
+#botonCompartir {
+    font-size: 0.9rem;
+    color: var(--texto);
+}
+
+.respuesta.respuesta-anidada {
+  border-left: 3px solid var(--primary-color);
+  background: rgba(0, 0, 0, 0.011);
+  margin-left: 30px;
+  box-shadow: none;
+}
+@media (max-width: 600px) {
+  .respuesta.respuesta-anidada {
+    margin-left: 10px;
+  }
+}
+
+.form-respuesta-container .form-acciones {
+    margin-left: 42px;
+    margin-bottom: 15px;
+}
